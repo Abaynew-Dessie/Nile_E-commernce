@@ -1,0 +1,32 @@
+.msg-container { display: grid; grid-template-columns: 320px 1fr; height: calc(100vh - 140px); background: #FFF; border-radius: 12px; border: 1px solid #E7E5E4; overflow: hidden; }
+
+.msg-sidebar { border-right: 1px solid #E7E5E4; display: flex; flex-direction: column; }
+.msg-search { padding: 1rem; border-bottom: 1px solid #E7E5E4; display: flex; align-items: center; gap: 0.5rem; background: #FAF7F2; }
+.msg-search input { border: none; background: transparent; outline: none; width: 100%; font-size: 0.85rem; }
+
+.msg-list { flex: 1; overflow-y: auto; }
+.msg-item { display: flex; gap: 0.75rem; padding: 1rem; border-bottom: 1px solid #F5F5F4; cursor: pointer; transition: background 0.2s; }
+.msg-item:hover, .msg-item.active { background: #FAF7F2; }
+
+.msg-avatar { width: 36px; height: 36px; border-radius: 50%; background: #E7E5E4; display: flex; align-items: center; justify-content: center; color: #57534E; }
+.msg-info { flex: 1; overflow: hidden; }
+.msg-name-row { display: flex; justify-content: space-between; font-size: 0.85rem; }
+.msg-name-row h4 { margin: 0; font-size: 0.9rem; color: #1C1917; }
+.msg-name-row span { font-size: 0.75rem; color: #A8A29E; }
+.msg-info p { margin: 0.2rem 0 0 0; font-size: 0.8rem; color: #78716C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.msg-chat-area { display: flex; flex-direction: column; background: #FAF7F2; }
+.msg-chat-header { display: flex; align-items: center; gap: 0.75rem; padding: 1rem; background: #FFF; border-bottom: 1px solid #E7E5E4; }
+.msg-chat-header h3 { margin: 0; font-size: 1rem; color: #1C1917; }
+
+.msg-messages { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; }
+.msg-bubble { max-width: 65%; padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.875rem; line-height: 1.4; }
+.msg-bubble.received { background: #FFF; border: 1px solid #E7E5E4; align-self: flex-start; color: #1C1917; }
+.msg-bubble.sent { background: #C59A3F; color: #FFF; align-self: flex-end; }
+.msg-bubble p { margin: 0; }
+
+.msg-input-bar { display: flex; gap: 0.5rem; padding: 1rem; background: #FFF; border-top: 1px solid #E7E5E4; }
+.msg-input-bar input { flex: 1; padding: 0.6rem 0.85rem; border: 1px solid #E7E5E4; border-radius: 8px; outline: none; }
+.msg-input-bar button { background: #C59A3F; color: #FFF; border: none; padding: 0 1rem; border-radius: 8px; cursor: pointer; }
+
+.msg-loading, .msg-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: #78716C; }

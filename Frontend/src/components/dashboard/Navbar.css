@@ -1,0 +1,149 @@
+.dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background-color: #FAF7F2; /* Cream background matching your design */
+  border-bottom: 1px solid #E7E5E4;
+}
+
+/* Search Bar */
+.dash-header-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 320px;
+}
+
+.dash-header-search .search-icon {
+  position: absolute;
+  left: 0.85rem;
+  color: #78716C;
+}
+
+.dash-header-search .search-input {
+  width: 100%;
+  padding: 0.6rem 0.85rem 0.6rem 2.5rem;
+  border-radius: 20px;
+  border: 1px solid #E7E5E4;
+  background-color: #FFFFFF;
+  font-size: 0.875rem;
+  outline: none;
+  color: #1C1917;
+}
+
+.dash-header-search .search-input:focus {
+  border-color: #C59A3F;
+}
+
+/* Header Right Actions */
+.dash-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Notification Button */
+.nav-notification-btn {
+  position: relative;
+  background-color: #FFFFFF;
+  border: 1px solid #E7E5E4;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #44403C;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-notification-btn:hover {
+  background-color: #FAF7F2;
+  border-color: #C59A3F;
+  color: #C59A3F;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background-color: #DC2626;
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: bold;
+  height: 18px;
+  min-width: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 2px solid #FAF7F2;
+}
+
+/* Vertical Divider */
+.nav-divider {
+  width: 1px;
+  height: 28px;
+  background-color: #E7E5E4;
+}
+
+/* Profile Card Link */
+.nav-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  padding: 0.35rem 0.65rem;
+  border-radius: 30px;
+  transition: background-color 0.2s ease;
+}
+
+.nav-profile-card:hover {
+  background-color: #EFECE6;
+}
+
+/* Avatar Circle */
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #C59A3F; /* Gold color */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-initial {
+  color: #FFFFFF;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* Profile Name & Subtitle */
+.profile-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-name {
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: #1C1917;
+  line-height: 1.2;
+}
+
+.profile-role {
+  font-size: 0.75rem;
+  color: #78716C;
+}

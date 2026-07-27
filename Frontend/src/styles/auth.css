@@ -1,0 +1,234 @@
+/* Layout Shell */
+.auth-container {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-main);
+  padding: 2rem 1rem;
+  overflow: hidden;
+}
+
+/* Background Motif Canvas */
+.auth-header-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  background-color: var(--color-primary);
+}
+
+.auth-brand-logo {
+  position: absolute;
+  top: 36px;
+  left: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.auth-brand-star {
+  color: var(--color-secondary);
+  font-size: 1.4rem;
+}
+
+.auth-corner-top-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 260px;
+  height: 260px;
+  background-color: var(--color-secondary);
+  border-bottom-left-radius: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.auth-corner-bottom-left {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 260px;
+  height: 260px;
+  background-color: var(--color-secondary);
+  border-top-right-radius: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Main Auth Card */
+.auth-card {
+  position: relative;
+  z-index: 1;
+  background-color: var(--color-card-bg);
+  width: 100%;
+  max-width: 480px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 2.5rem 2rem;
+  margin: auto;
+}
+
+.auth-card-title {
+  text-align: center;
+  font-family: var(--font-heading);
+  color: var(--color-text-dark);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Common Components Style Integration */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 1.25rem;
+  width: 100%;
+}
+
+.input-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-dark);
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-text-dark);
+  transition: var(--transition);
+  font-size: 0.95rem;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px rgba(197, 154, 63, 0.15);
+}
+
+.input-error {
+  border-color: var(--color-error);
+}
+
+.error-message {
+  font-size: 0.75rem;
+  color: var(--color-error);
+}
+
+/* Custom Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  width: 100%;
+  font-size: 0.95rem;
+}
+
+.btn-primary {
+  background-color: var(--color-secondary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-secondary-hover);
+}
+
+.btn-secondary {
+  background-color: #E2D9C8;
+  color: var(--color-text-dark);
+}
+
+.btn-secondary:hover {
+  background-color: #D3C7B2;
+}
+
+.button-row {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* Auth Specific Actions & Footer Links */
+.auth-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+}
+
+.auth-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--color-text-muted);
+}
+
+.auth-link {
+  color: var(--color-text-dark);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+.auth-footer-prompt {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.auth-role-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.auth-role-link {
+  color: var(--color-secondary-hover);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Responsive Overrides */
+@media (max-width: 768px) {
+  .auth-corner-top-right,
+  .auth-corner-bottom-left {
+    width: 140px;
+    height: 140px;
+  }
+
+  .auth-brand-logo {
+    top: 32px;
+    left: 20px;
+  }
+
+  .auth-card {
+    padding: 1.75rem 1.25rem;
+  }
+}

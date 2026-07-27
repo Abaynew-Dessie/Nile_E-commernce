@@ -1,0 +1,298 @@
+/* Base Layout */
+.sl-root {
+  display: flex;
+  min-height: 100vh;
+  background-color: #FAF7F2;
+  font-family: sans-serif;
+}
+
+/* Backdrop for Mobile */
+.sl-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 40;
+}
+
+/* Sidebar Styles */
+.sl-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 260px;
+  background-color: #1C1917;
+  color: #FAF7F2;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 1rem;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.sl-sidebar.open {
+  transform: translateX(0);
+}
+
+.sl-brand-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding: 0 0.5rem;
+}
+
+.sl-brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sl-star {
+  color: #C59A3F;
+  font-size: 1.5rem;
+}
+
+.sl-brand-text {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #FAF7F2;
+  letter-spacing: 0.5px;
+}
+
+.sl-close-btn {
+  background: none;
+  border: none;
+  color: #FAF7F2;
+  cursor: pointer;
+  display: none;
+}
+
+/* Nav Menu */
+.sl-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sl-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: #D6D3D1;
+  background-color: transparent;
+  text-decoration: none;
+  font-weight: normal;
+  transition: all 0.2s ease;
+}
+
+.sl-nav-item:hover {
+  color: #FAF7F2;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sl-nav-item.active {
+  color: #1C1917;
+  background-color: #C59A3F;
+  font-weight: 600;
+}
+
+/* Sidebar Footer */
+.sl-footer {
+  border-top: 1px solid #292524;
+  padding-top: 1rem;
+}
+
+.sl-logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #EF4444;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.sl-logout-btn:hover {
+  background-color: rgba(239, 68, 68, 0.2);
+}
+
+/* Main Content Area */
+.sl-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Header Navbar */
+.sl-header {
+  height: 70px;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E7E5E4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.sl-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sl-menu-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #1C1917;
+}
+
+.sl-search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #FAF7F2;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid #E7E5E4;
+}
+
+.sl-search-input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.875rem;
+  width: 200px;
+}
+
+/* Header Actions Section */
+.sl-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Bell Notification */
+.sl-bell-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.sl-bell-btn:hover {
+  background-color: #FAF7F2;
+}
+
+.sl-bell-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 8px;
+  height: 8px;
+  background-color: #EF4444;
+  border-radius: 50%;
+  border: 1.5px solid #FFFFFF;
+}
+
+.sl-divider {
+  border-left: 1px solid #E7E5E4;
+  height: 24px;
+}
+
+/* Clickable Profile Card */
+.sl-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.sl-profile-card:hover {
+  background-color: #FAF7F2;
+}
+
+.sl-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #C59A3F;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.sl-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sl-profile-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.sl-profile-name {
+  font-size: 0.875rem;
+  font-weight: bold;
+  color: #1C1917;
+  line-height: 1.2;
+}
+
+.sl-profile-shop {
+  font-size: 0.75rem;
+  color: #78716C;
+}
+
+/* Content Body */
+.sl-content {
+  flex: 1;
+  padding: 2rem;
+}
+
+/* Responsive Media Queries */
+@media (min-width: 1024px) {
+  .sidebar-desktop {
+    transform: translateX(0) !important;
+  }
+  .main-content-offset {
+    margin-left: 260px;
+  }
+  .menu-mobile-btn {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .close-mobile-btn {
+    display: block !important;
+  }
+}

@@ -1,0 +1,24 @@
+.an-container { display: flex; flex-direction: column; gap: 1.5rem; }
+.an-title { font-size: 1.75rem; font-weight: bold; color: #1C1917; margin: 0; }
+.an-subtitle { font-size: 0.875rem; color: #78716C; margin-top: 0.25rem; }
+
+.an-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.an-card { background: #FFF; border: 1px solid #E7E5E4; border-radius: 12px; padding: 1.25rem; display: flex; align-items: center; gap: 1rem; }
+
+.an-icon-box { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+.an-icon-box.revenue { background: #FEF3C7; color: #D97706; }
+.an-icon-box.orders { background: #E0F2FE; color: #0284C7; }
+.an-icon-box.items { background: #D1FAE5; color: #059669; }
+.an-icon-box.rate { background: #F3E8FF; color: #9333EA; }
+
+.an-label { font-size: 0.8rem; color: #78716C; }
+.an-value { font-size: 1.25rem; font-weight: bold; color: #1C1917; margin: 0.2rem 0 0 0; }
+
+.an-section h3 { font-size: 1.1rem; color: #1C1917; margin-bottom: 0.75rem; }
+.an-table-card { background: #FFF; border: 1px solid #E7E5E4; border-radius: 12px; overflow: hidden; }
+.an-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+.an-table th { background: #FAF7F2; padding: 0.85rem 1rem; color: #44403C; border-bottom: 1px solid #E7E5E4; }
+.an-table td { padding: 0.85rem 1rem; border-bottom: 1px solid #F5F5F4; }
+.an-product-title { font-weight: 600; color: #1C1917; }
+.an-earnings { font-weight: 600; color: #059669; }
+.an-loading { padding: 2rem; text-align: center; color: #78716C; }

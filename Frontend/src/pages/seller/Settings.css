@@ -1,0 +1,251 @@
+/* Container & Tab Headers */
+.st-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.st-title {
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: #1C1917;
+  margin: 0;
+}
+
+.st-subtitle {
+  margin: 0.25rem 0 0 0;
+  color: #78716C;
+  font-size: 0.9rem;
+}
+
+.st-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 2px solid #E7E5E4;
+  padding-bottom: 0.5rem;
+}
+
+.st-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #78716C;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.st-tab.active {
+  background-color: #FAF7F2;
+  color: #C59A3F;
+}
+
+.st-content {
+  margin-top: 0.5rem;
+}
+
+/* Tab Content Styles */
+.shp-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.shp-loading {
+  padding: 3rem;
+  text-align: center;
+  color: #78716C;
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid #E7E5E4;
+}
+
+.shp-alert {
+  padding: 0.85rem 1.25rem;
+  background-color: #D1FAE5;
+  color: #065F46;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.shp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Shop Banner & Logo Upload */
+.shp-banner-card {
+  height: 180px;
+  background-color: #E7E5E4;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  border: 1px solid #D6D3D1;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.shp-banner-upload {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background-color: rgba(255, 255, 255, 0.92);
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1C1917;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.shp-logo-wrapper {
+  position: absolute;
+  bottom: -30px;
+  left: 2rem;
+}
+
+.shp-logo-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background-color: #C59A3F;
+  background-size: cover;
+  background-position: center;
+  border: 4px solid #FFFFFF;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+.shp-logo-placeholder {
+  color: #FFFFFF;
+  font-size: 2.2rem;
+  font-weight: bold;
+}
+
+.shp-logo-overlay {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  background-color: #1C1917;
+  color: #FFFFFF;
+  padding: 0.35rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Card & Inputs Layout */
+.shp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .shp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.shp-card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid #E7E5E4;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.shp-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #1C1917;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.shp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.shp-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #44403C;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.shp-input,
+.shp-textarea {
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid #D6D3D1;
+  font-size: 0.9rem;
+  outline: none;
+  font-family: inherit;
+  background-color: #FAF7F2;
+}
+
+.shp-input:focus,
+.shp-textarea:focus {
+  border-color: #C59A3F;
+  background-color: #FFFFFF;
+}
+
+.shp-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.shp-save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #C59A3F;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.shp-save-btn:hover {
+  background-color: #B08835;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,154 @@
+/* Container & Layout */
+.add-product-container {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  color: #78716C;
+  cursor: pointer;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.add-product-card {
+  background-color: #FFFFFF;
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid #E7E5E4;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.add-product-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0 0 1.5rem 0;
+  color: #1C1917;
+}
+
+.error-banner {
+  background-color: #FEE2E2;
+  color: #991B1B;
+  padding: 0.85rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Form Groups & Inputs */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-label {
+  font-weight: 600;
+  color: #1C1917;
+  font-size: 0.9rem;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #D6D3D1;
+  font-size: 0.95rem;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.form-select {
+  background-color: #FFFFFF;
+  cursor: pointer;
+}
+
+.form-textarea {
+  font-family: sans-serif;
+}
+
+/* Grids / Multi-Column Rows */
+.form-row-2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.form-col-half {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-row-3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.form-col-third {
+  flex: 1 1 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* File Upload & Previews */
+.file-input {
+  cursor: pointer;
+}
+
+.preview-grid {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.preview-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #E7E5E4;
+}
+
+/* Submit Button */
+.submit-btn {
+  background-color: #C59A3F;
+  color: #FFFFFF;
+  padding: 0.85rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  box-shadow: 0 2px 4px rgba(197, 154, 63, 0.2);
+  cursor: pointer;
+}
+
+.submit-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}

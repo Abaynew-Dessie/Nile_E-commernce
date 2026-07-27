@@ -1,0 +1,120 @@
+.rv-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.rv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rv-title {
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: #1c1917;
+  margin: 0;
+}
+
+.rv-subtitle {
+  color: #78716c;
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0 0;
+}
+
+.rv-summary-card {
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.rv-score {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #c59a3f;
+}
+
+.rv-stars {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.rv-star-filled {
+  color: #c59a3f;
+  fill: #c59a3f;
+}
+
+.rv-star-empty {
+  color: #d6d3d1;
+}
+
+.rv-count {
+  font-size: 0.8rem;
+  color: #78716c;
+}
+
+.rv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rv-card {
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.rv-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.rv-customer {
+  margin: 0;
+  font-size: 1rem;
+  color: #1c1917;
+}
+
+.rv-product {
+  font-size: 0.825rem;
+  color: #78716c;
+}
+
+.rv-date {
+  font-size: 0.8rem;
+  color: #a8a29e;
+}
+
+.rv-rating {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.rv-comment {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #44403c;
+  line-height: 1.4;
+}
+
+.rv-loading,
+.rv-empty {
+  background: #ffffff;
+  padding: 3rem;
+  border-radius: 12px;
+  border: 1px solid #e7e5e4;
+  text-align: center;
+  color: #78716c;
+}

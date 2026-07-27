@@ -1,0 +1,25 @@
+:root {
+  /* Color Palette */
+  --color-primary: #8C2220;         /* Deep Cultural Maroon/Red */
+  --color-secondary: #C59A3F;       /* Heritage Gold */
+  --color-secondary-hover: #AF8530; /* Darker Gold for hover states */
+  --color-bg-main: #FBF8EE;         /* Rich Warm Cream */
+  --color-card-bg: #FFFFFF;         /* Crisp White */
+  
+  /* Text Colors */
+  --color-text-dark: #2B1810;       /* Rich Espresso Tone */
+  --color-text-muted: #7D6E65;      /* Warm Muted Gray */
+  --color-border: #D8CBB5;          /* Light Ochre Border */
+  --color-error: #D32F2F;           /* Error Red */
+
+  /* Typography */
+  --font-heading: 'Cinzel', 'Georgia', serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Elevation & Borders */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --shadow-card: 0 12px 35px rgba(43, 24, 16, 0.08);
+  --transition: all 0.25s ease-in-out;
+}
