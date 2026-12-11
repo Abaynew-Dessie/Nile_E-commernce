@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Order;
 use App\Models\OrderItem;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class AnalyticsController extends Controller
@@ -14,42 +14,36 @@ class AnalyticsController extends Controller
     {
         $sellerId = $request->user()->id;
 
-        // Total Revenue from completed orders
-        $totalRevenue = OrderItem::where('seller_id', $sellerId)
-            ->whereHas('order', function ($q) {
-                $q->where('status', '!=', 'cancelled');
-            })
-            ->sum('subtotal');
+        $nonCancelled = fn ($query) => $query->whereHas('order', fn ($order) => $order->where('status', '!=', 'cancelled'));
 
-        // Total Units Sold
-        $totalItemsSold = OrderItem::where('seller_id', $sellerId)
-            ->whereHas('order', function ($q) {
-                $q->where('status', '!=', 'cancelled');
-            })
-            ->sum('quantity');
+        $totalRevenue = $nonCancelled(OrderItem::where('seller_id', $sellerId))->sum('subtotal');
+        $totalItemsSold = $nonCancelled(OrderItem::where('seller_id', $sellerId))->sum('quantity');
 
-        // Total Orders Count
-        $totalOrders = Order::whereHas('items', function ($q) use ($sellerId) {
-            $q->where('seller_id', $sellerId);
-        })->count();
+        $totalOrders = Order::whereHas('items', fn ($q) => $q->where('seller_id', $sellerId))->count();
+        $completedOrders = Order::whereHas('items', fn ($q) => $q->where('seller_id', $sellerId))
+            ->where('status', 'delivered')
+            ->count();
 
-        // Top Selling Products
-        $topProducts = OrderItem::where('seller_id', $sellerId)
+        $topProducts = OrderItem::query()
+            ->where('seller_id', $sellerId)
+            ->whereHas('order', fn ($order) => $order->where('status', '!=', 'cancelled'))
             ->select('product_id', DB::raw('SUM(quantity) as total_sold'), DB::raw('SUM(subtotal) as total_earnings'))
-            ->with('product:id,title,price,featured_image')
+            ->with('product:id,name,price')
             ->groupBy('product_id')
-            ->orderBy('total_sold', 'desc')
+            ->orderByDesc('total_sold')
             ->limit(5)
             ->get();
 
         return response()->json([
             'summary' => [
-                'total_revenue'  => (float) $totalRevenue,
-                'total_items'    => (int) $totalItemsSold,
-                'total_orders'   => (int) $totalOrders,
-                'conversion'     => '3.2%', // Mocked conversion rate
+                'total_revenue' => (float) $totalRevenue,
+                'total_items' => (int) $totalItemsSold,
+                'total_orders' => $totalOrders,
+                'conversion' => $totalOrders > 0
+                    ? round(($completedOrders / $totalOrders) * 100, 1) . '%'
+                    : '0%',
             ],
-            'top_products' => $topProducts
+            'top_products' => $topProducts,
         ]);
     }
 }

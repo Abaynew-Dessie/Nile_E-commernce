@@ -30,3 +30,18 @@
 .msg-input-bar button { background: #C59A3F; color: #FFF; border: none; padding: 0 1rem; border-radius: 8px; cursor: pointer; }
 
 .msg-loading, .msg-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: #78716C; }
+.msg-error {
+  margin: 0.6rem 1rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  background: #FEE2E2;
+  color: #991B1B;
+  font-size: 0.8rem;
+}
+
+.msg-empty-note {
+  padding: 1.2rem;
+  color: #78716C;
+  font-size: 0.85rem;
+  text-align: center;
+}

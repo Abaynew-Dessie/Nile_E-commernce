@@ -1,23 +1,27 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Search, Trash2, Tag, Layers, AlertCircle } from 'lucide-react';
+import { AlertCircle, ChevronLeft, ChevronRight, Layers, Plus, Search, Trash2 } from 'lucide-react';
 import { productService } from '../../services/productService';
+import { storageUrl } from '../../services/api';
 
 export const ProductList = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
   const fetchProducts = async () => {
+    setLoading(true);
+    setError('');
     try {
-      setLoading(true);
       const res = await productService.getProducts({ search, page });
       setProducts(res.data || []);
       setTotalPages(res.last_page || 1);
-    } catch (err) {
-      console.error('Failed to load products', err);
+    } catch {
+      setProducts([]);
+      setError('Products could not be loaded. Please refresh.');
     } finally {
       setLoading(false);
     }
@@ -25,6 +29,7 @@ export const ProductList = () => {
 
   useEffect(() => {
     fetchProducts();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search, page]);
 
   const handleDelete = async (id) => {
@@ -32,19 +37,19 @@ export const ProductList = () => {
     try {
       await productService.deleteProduct(id);
       fetchProducts();
-    } catch (err) {
-      alert('Failed to delete product.');
+    } catch {
+      setError('The product could not be deleted.');
     }
   };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      
-      {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <h1 style={{ fontSize: '1.75rem', fontWeight: 'bold', margin: 0, color: '#1C1917' }}>My Cultural Catalog</h1>
-          <p style={{ margin: '0.25rem 0 0 0', color: '#78716C', fontSize: '0.9rem' }}>Manage Habesha attire, accessories, and stock availability.</p>
+          <p style={{ margin: '0.25rem 0 0 0', color: '#78716C', fontSize: '0.9rem' }}>
+            Manage Bahir Dar cloth, stock availability, and pricing.
+          </p>
         </div>
         <Link
           to="/seller/products/new"
@@ -64,21 +69,28 @@ export const ProductList = () => {
         </Link>
       </div>
 
-      {/* Filter Bar */}
-      <div style={{ backgroundColor: '#FFFFFF', padding: '1rem', borderRadius: '12px', border: '1px solid #E7E5E4', display: 'flex', gap: '1rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flex: 1, backgroundColor: '#FAF7F2', padding: '0.6rem 1rem', borderRadius: '8px', border: '1px solid #E7E5E4' }}>
+      <div style={{ backgroundColor: '#FFFFFF', padding: '1rem', borderRadius: '12px', border: '1px solid #E7E5E4' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', backgroundColor: '#FAF7F2', padding: '0.6rem 1rem', borderRadius: '8px', border: '1px solid #E7E5E4' }}>
           <Search size={18} color="#78716C" />
           <input
             type="text"
             placeholder="Search by product title..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(event) => {
+              setSearch(event.target.value);
+              setPage(1);
+            }}
             style={{ border: 'none', background: 'transparent', outline: 'none', width: '100%', fontSize: '0.9rem' }}
           />
         </div>
       </div>
 
-      {/* Products Table */}
+      {error && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.9rem 1rem', borderRadius: '8px', background: '#FEE2E2', color: '#991B1B', fontSize: '0.85rem' }}>
+          <AlertCircle size={17} /> {error}
+        </div>
+      )}
+
       {loading ? (
         <div style={{ padding: '3rem', textAlign: 'center', color: '#78716C' }}>Loading inventory...</div>
       ) : products.length === 0 ? (
@@ -91,64 +103,77 @@ export const ProductList = () => {
           </Link>
         </div>
       ) : (
-        <div style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', border: '1px solid #E7E5E4', overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid #E7E5E4', color: '#78716C', backgroundColor: '#FAF7F2' }}>
-                <th style={{ padding: '1rem' }}>Item</th>
-                <th style={{ padding: '1rem' }}>Category</th>
-                <th style={{ padding: '1rem' }}>Price</th>
-                <th style={{ padding: '1rem' }}>Stock</th>
-                <th style={{ padding: '1rem' }}>Status</th>
-                <th style={{ padding: '1rem', textAlign: 'right' }}>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {products.map((item) => (
-                <tr key={item.id} style={{ borderBottom: '1px solid #FAF7F2' }}>
-                  <td style={{ padding: '1rem', display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-                    <div style={{ width: '48px', height: '48px', borderRadius: '8px', backgroundColor: '#FAF7F2', overflow: 'hidden', border: '1px solid #E7E5E4' }}>
-                      {item.images && item.images.length > 0 ? (
-                        <img src={`http://localhost:8000/storage/${item.images[0].image_path}`} alt={item.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                      ) : (
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', color: '#C59A3F' }}>☆</div>
-                      )}
-                    </div>
-                    <span style={{ fontWeight: '600', color: '#1C1917' }}>{item.name}</span>
-                  </td>
-                  <td style={{ padding: '1rem', color: '#78716C' }}>{item.category?.name || 'Uncategorized'}</td>
-                  <td style={{ padding: '1rem', fontWeight: '600' }}>{Number(item.price).toLocaleString()} ETB</td>
-                  <td style={{ padding: '1rem' }}>
-                    <span style={{ color: item.stock_quantity < 5 ? '#DC2626' : '#1C1917', fontWeight: item.stock_quantity < 5 ? 'bold' : 'normal' }}>
-                      {item.stock_quantity} units
-                    </span>
-                  </td>
-                  <td style={{ padding: '1rem' }}>
-                    <span style={{
-                      padding: '0.25rem 0.6rem',
-                      borderRadius: '6px',
-                      fontSize: '0.78rem',
-                      fontWeight: '600',
-                      backgroundColor: item.status === 'active' ? '#D1FAE5' : '#FEF3C7',
-                      color: item.status === 'active' ? '#065F46' : '#92400E',
-                      textTransform: 'capitalize'
-                    }}>
-                      {item.status}
-                    </span>
-                  </td>
-                  <td style={{ padding: '1rem', textAlign: 'right' }}>
-                    <button
-                      onClick={() => handleDelete(item.id)}
-                      style={{ background: 'none', border: 'none', color: '#EF4444', cursor: 'pointer' }}
-                    >
-                      <Trash2 size={18} />
-                    </button>
-                  </td>
+        <>
+          <div style={{ backgroundColor: '#FFFFFF', borderRadius: '12px', border: '1px solid #E7E5E4', overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+              <thead>
+                <tr style={{ borderBottom: '1px solid #E7E5E4', color: '#78716C', backgroundColor: '#FAF7F2' }}>
+                  <th style={{ padding: '1rem' }}>Item</th>
+                  <th style={{ padding: '1rem' }}>Category</th>
+                  <th style={{ padding: '1rem' }}>Price</th>
+                  <th style={{ padding: '1rem' }}>Stock</th>
+                  <th style={{ padding: '1rem' }}>Status</th>
+                  <th style={{ padding: '1rem', textAlign: 'right' }}>Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {products.map((item) => (
+                  <tr key={item.id} style={{ borderBottom: '1px solid #FAF7F2' }}>
+                    <td style={{ padding: '1rem', display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+                      <div style={{ width: '48px', height: '48px', borderRadius: '8px', backgroundColor: '#FAF7F2', overflow: 'hidden', border: '1px solid #E7E5E4' }}>
+                        {item.images?.length ? (
+                          <img src={storageUrl(item.images[0].image_path)} alt={item.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        ) : (
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', color: '#C59A3F' }}>☆</div>
+                        )}
+                      </div>
+                      <span style={{ fontWeight: '600', color: '#1C1917' }}>{item.name}</span>
+                    </td>
+                    <td style={{ padding: '1rem', color: '#78716C' }}>{item.category?.name || 'Uncategorized'}</td>
+                    <td style={{ padding: '1rem', fontWeight: '600' }}>{Number(item.price).toLocaleString()} ETB</td>
+                    <td style={{ padding: '1rem' }}>
+                      <span style={{ color: item.stock_quantity <= 5 ? '#DC2626' : '#1C1917', fontWeight: item.stock_quantity <= 5 ? 'bold' : 'normal' }}>
+                        {item.stock_quantity} units
+                      </span>
+                    </td>
+                    <td style={{ padding: '1rem' }}>
+                      <span
+                        style={{
+                          padding: '0.25rem 0.6rem',
+                          borderRadius: '6px',
+                          fontSize: '0.78rem',
+                          fontWeight: '600',
+                          backgroundColor: item.status === 'active' ? '#D1FAE5' : '#FEF3C7',
+                          color: item.status === 'active' ? '#065F46' : '#92400E',
+                          textTransform: 'capitalize',
+                        }}
+                      >
+                        {item.status}
+                      </span>
+                    </td>
+                    <td style={{ padding: '1rem', textAlign: 'right' }}>
+                      <button type="button" onClick={() => handleDelete(item.id)} style={{ background: 'none', border: 'none', color: '#EF4444', cursor: 'pointer' }}>
+                        <Trash2 size={18} />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {totalPages > 1 && (
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem', color: '#78716C', fontSize: '0.85rem' }}>
+              <button type="button" disabled={page <= 1} onClick={() => setPage((value) => value - 1)}>
+                <ChevronLeft size={15} /> Previous
+              </button>
+              <span>Page {page} of {totalPages}</span>
+              <button type="button" disabled={page >= totalPages} onClick={() => setPage((value) => value + 1)}>
+                Next <ChevronRight size={15} />
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

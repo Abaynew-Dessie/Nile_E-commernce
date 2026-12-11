@@ -11,10 +11,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
-    "ant": "^0.0.0",
-    "antd": "^6.5.0",
     "axios": "^1.18.1",
-    "d": "^1.0.2",
     "lucide-react": "^1.25.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",

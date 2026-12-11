@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useContext } from 'react';
-import { Camera, Save, MapPin, Phone, Globe, RefreshCw } from 'lucide-react';
+import React, { useEffect, useContext, useState } from 'react';
+import { Camera, Globe, MapPin, Phone, RefreshCw, Save } from 'lucide-react';
 import { shopService } from '../../../services/shopService';
-import { AuthContext } from '../../../context/AuthContext'; // Adjust path if needed
+import { AuthContext } from '../../../context/AuthContext';
 
 export const ShopProfileTab = () => {
   const { user, updateUser } = useContext(AuthContext);
@@ -26,23 +26,20 @@ export const ShopProfileTab = () => {
   const [bannerFile, setBannerFile] = useState(null);
 
   useEffect(() => {
-    fetchProfile();
-  }, []);
+    const fetchProfile = async () => {
+      try {
+        const data = await shopService.getProfile();
+        if (!data) return;
 
-  const fetchProfile = async () => {
-    try {
-      setLoading(true);
-      const data = await shopService.getProfile();
-
-      if (data) {
-        let social = {};
-        if (data.social_links) {
+        let social = data.social_links;
+        if (typeof social === 'string') {
           try {
-            social = typeof data.social_links === 'string' ? JSON.parse(data.social_links) : data.social_links;
-          } catch (e) {
+            social = JSON.parse(social);
+          } catch {
             social = {};
           }
         }
+        social = social || {};
 
         setShop({
           name: data.name || '',
@@ -56,41 +53,43 @@ export const ShopProfileTab = () => {
 
         if (data.logo_url) setLogoPreview(data.logo_url);
         if (data.banner_url) setBannerPreview(data.banner_url);
+      } catch {
+        setMessage('Shop profile could not be loaded.');
+      } finally {
+        setLoading(false);
       }
-    } catch (err) {
-      console.warn('Shop profile not initialized yet or failed to fetch:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
+    };
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
+    fetchProfile();
+  }, []);
+
+  const handleInputChange = (event) => {
+    const { name, value } = event.target;
     setShop((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleLogoChange = (e) => {
-    const file = e.target.files[0];
+  const handleLogoChange = (event) => {
+    const file = event.target.files[0];
     if (file) {
       setLogoFile(file);
       setLogoPreview(URL.createObjectURL(file));
     }
   };
 
-  const handleBannerChange = (e) => {
-    const file = e.target.files[0];
+  const handleBannerChange = (event) => {
+    const file = event.target.files[0];
     if (file) {
       setBannerFile(file);
       setBannerPreview(URL.createObjectURL(file));
     }
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      setSaving(true);
-      setMessage('');
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setSaving(true);
+    setMessage('');
 
+    try {
       const formData = new FormData();
       formData.append('name', shop.name || '');
       formData.append('phone', shop.phone || '');
@@ -99,41 +98,33 @@ export const ShopProfileTab = () => {
       if (shop.facebook) formData.append('facebook', shop.facebook);
       if (shop.instagram) formData.append('instagram', shop.instagram);
       if (shop.telegram) formData.append('telegram', shop.telegram);
-
       if (logoFile) formData.append('logo', logoFile);
       if (bannerFile) formData.append('banner', bannerFile);
 
       const response = await shopService.updateProfile(formData);
+      const updatedLogoUrl = response?.logo_url || logoPreview;
 
-      // Extract updated image URLs from backend response or previews
-      const updatedLogoUrl = response?.shop?.logo_path 
-        ? `http://localhost:8000/storage/${response.shop.logo_path}` 
-        : logoPreview;
+      if (response?.banner_url) setBannerPreview(response.banner_url);
 
-      // ✅ AUTOMATICALLY UPDATE GLOBAL STATE & LOCALSTORAGE
-      if (updateUser) {
-        updateUser({
-          full_name: shop.name,
-          avatar_url: updatedLogoUrl,
-          shop: {
-            ...user?.shop,
-            name: shop.name,
-            logo_url: updatedLogoUrl,
-          }
-        });
-      }
+      updateUser({
+        full_name: shop.name,
+        avatar_url: updatedLogoUrl,
+        shop: {
+          ...user?.shop,
+          name: shop.name,
+          logo_url: updatedLogoUrl,
+        },
+      });
 
-      setMessage('Shop profile updated successfully!');
-    } catch (err) {
-      setMessage('Failed to update shop profile.');
+      setMessage('Shop profile updated successfully.');
+    } catch {
+      setMessage('Shop profile could not be updated.');
     } finally {
       setSaving(false);
     }
   };
 
-  if (loading) {
-    return <div className="shp-loading">Loading shop profile...</div>;
-  }
+  if (loading) return <div className="shp-loading">Loading shop profile...</div>;
 
   return (
     <div className="shp-container">
@@ -174,47 +165,22 @@ export const ShopProfileTab = () => {
 
             <div className="shp-field">
               <label>Shop Name</label>
-              <input
-                type="text"
-                name="name"
-                value={shop.name}
-                onChange={handleInputChange}
-                required
-                className="shp-input"
-              />
+              <input type="text" name="name" value={shop.name} onChange={handleInputChange} required className="shp-input" />
             </div>
 
             <div className="shp-field">
               <label><Phone size={14} /> Phone Number</label>
-              <input
-                type="text"
-                name="phone"
-                value={shop.phone}
-                onChange={handleInputChange}
-                className="shp-input"
-              />
+              <input type="text" name="phone" value={shop.phone} onChange={handleInputChange} className="shp-input" />
             </div>
 
             <div className="shp-field">
               <label><MapPin size={14} /> Location / Address</label>
-              <input
-                type="text"
-                name="location"
-                value={shop.location}
-                onChange={handleInputChange}
-                className="shp-input"
-              />
+              <input type="text" name="location" value={shop.location} onChange={handleInputChange} className="shp-input" />
             </div>
 
             <div className="shp-field">
               <label>Description (Optional)</label>
-              <textarea
-                name="description"
-                rows="4"
-                value={shop.description}
-                onChange={handleInputChange}
-                className="shp-textarea"
-              />
+              <textarea name="description" rows="4" value={shop.description} onChange={handleInputChange} className="shp-textarea" />
             </div>
           </div>
 
@@ -223,35 +189,17 @@ export const ShopProfileTab = () => {
 
             <div className="shp-field">
               <label>Facebook Page</label>
-              <input
-                type="text"
-                name="facebook"
-                value={shop.facebook}
-                onChange={handleInputChange}
-                className="shp-input"
-              />
+              <input type="text" name="facebook" value={shop.facebook} onChange={handleInputChange} className="shp-input" />
             </div>
 
             <div className="shp-field">
               <label>Instagram Handle</label>
-              <input
-                type="text"
-                name="instagram"
-                value={shop.instagram}
-                onChange={handleInputChange}
-                className="shp-input"
-              />
+              <input type="text" name="instagram" value={shop.instagram} onChange={handleInputChange} className="shp-input" />
             </div>
 
             <div className="shp-field">
               <label>Telegram Channel</label>
-              <input
-                type="text"
-                name="telegram"
-                value={shop.telegram}
-                onChange={handleInputChange}
-                className="shp-input"
-              />
+              <input type="text" name="telegram" value={shop.telegram} onChange={handleInputChange} className="shp-input" />
             </div>
           </div>
         </div>

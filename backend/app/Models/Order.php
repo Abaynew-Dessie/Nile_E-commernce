@@ -11,6 +11,7 @@ class Order extends Model
 
     protected $fillable = [
         'buyer_id',
+        'shop_id',
         'order_number',
         'total_amount',
         'status',
@@ -20,9 +21,18 @@ class Order extends Model
         'phone_number',
     ];
 
+    protected $casts = [
+        'total_amount' => 'decimal:2',
+    ];
+
     public function buyer()
     {
         return $this->belongsTo(User::class, 'buyer_id');
+    }
+
+    public function shop()
+    {
+        return $this->belongsTo(Shop::class);
     }
 
     public function items()

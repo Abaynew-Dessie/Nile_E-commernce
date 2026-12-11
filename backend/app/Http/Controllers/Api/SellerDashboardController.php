@@ -3,81 +3,95 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Order;
+use App\Models\OrderItem;
+use App\Models\Product;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class SellerDashboardController extends Controller
 {
-    /**
-     * Get aggregate statistics and recent metrics for the logged-in seller's shop
-     */
     public function stats(Request $request)
     {
         $user = $request->user();
         $shop = $user->shop;
 
-        if (!$shop) {
+        if (! $shop) {
             return response()->json(['message' => 'Shop non-existent for this seller.'], 404);
         }
 
-        // Query product counts and low stock count
-        $totalProducts = DB::table('products')
-            ->where('shop_id', $shop->id)
-            ->count();
+        $sellerId = $user->id;
 
-        $lowStockCount = DB::table('products')
-            ->where('shop_id', $shop->id)
-            ->where('stock_quantity', '<', 5)
-            ->count();
+        $totalProducts = Product::where('shop_id', $shop->id)->count();
+        $lowStockCount = Product::where('shop_id', $shop->id)->where('stock_quantity', '<=', 5)->count();
 
-        // Query orders metrics
-        $totalOrders = DB::table('orders')
-            ->where('shop_id', $shop->id)
-            ->count();
+        $ordersQuery = Order::whereHas('items', fn ($q) => $q->where('seller_id', $sellerId));
 
-        $pendingOrders = DB::table('orders')
-            ->where('shop_id', $shop->id)
-            ->where('status', 'pending')
-            ->count();
+        $totalOrders = (clone $ordersQuery)->count();
+        $pendingOrders = (clone $ordersQuery)->where('status', 'pending')->count();
+        $completedOrders = (clone $ordersQuery)->where('status', 'delivered')->count();
 
-        $completedOrders = DB::table('orders')
-            ->where('shop_id', $shop->id)
-            ->where('status', 'delivered')
-            ->count();
+        $totalRevenue = OrderItem::where('seller_id', $sellerId)
+            ->whereHas('order', fn ($q) => $q->where('status', '!=', 'cancelled'))
+            ->sum('subtotal');
 
-        $totalRevenue = DB::table('orders')
-            ->where('shop_id', $shop->id)
-            ->where('status', '!=', 'cancelled')
-            ->sum('total_amount');
-
-        // Recent Orders
-        $recentOrders = DB::table('orders')
-            ->where('shop_id', $shop->id)
+        $recentOrders = (clone $ordersQuery)
+            ->with(['buyer:id,full_name', 'items' => fn ($q) => $q->where('seller_id', $sellerId)->with('product:id,name')])
             ->latest()
             ->limit(5)
             ->get();
 
-        // Monthly sales trend data (Last 6 Months)
-        $salesTrend = [
-            ['month' => 'Feb', 'sales' => 12000],
-            ['month' => 'Mar', 'sales' => 19000],
-            ['month' => 'Apr', 'sales' => 15000],
-            ['month' => 'May', 'sales' => 28000],
-            ['month' => 'Jun', 'sales' => 34000],
-            ['month' => 'Jul', 'sales' => 48500],
-        ];
+        $salesTrend = $this->monthlySales($sellerId);
 
         return response()->json([
             'summary' => [
-                'total_revenue'    => (float) $totalRevenue,
-                'total_orders'     => $totalOrders,
-                'pending_orders'   => $pendingOrders,
+                'total_revenue' => (float) $totalRevenue,
+                'total_orders' => $totalOrders,
+                'pending_orders' => $pendingOrders,
                 'completed_orders' => $completedOrders,
-                'total_products'   => $totalProducts,
-                'low_stock_count'  => $lowStockCount,
+                'total_products' => $totalProducts,
+                'low_stock_count' => $lowStockCount,
             ],
-            'sales_trend'   => $salesTrend,
+            'sales_trend' => $salesTrend,
             'recent_orders' => $recentOrders,
         ]);
+    }
+
+    private function monthlySales(int $sellerId): array
+    {
+        $start = now()->startOfMonth()->subMonths(5);
+
+        $rows = OrderItem::query()
+            ->where('seller_id', $sellerId)
+            ->whereHas('order', fn ($q) => $q->where('status', '!=', 'cancelled')->where('created_at', '>=', $start))
+            ->with('order:id,created_at')
+            ->get();
+
+        $months = [];
+
+        foreach (range(0, 5) as $offset) {
+            $month = $start->copy()->addMonths($offset);
+            $months[] = [
+                'month' => $month->format('M'),
+                'key' => $month->format('Y-m'),
+                'sales' => 0.0,
+            ];
+        }
+
+        foreach ($rows as $row) {
+            $key = optional($row->order?->created_at)->format('Y-m');
+
+            foreach ($months as &$month) {
+                if ($month['key'] === $key) {
+                    $month['sales'] += (float) $row->subtotal;
+                    break;
+                }
+            }
+            unset($month);
+        }
+
+        return array_map(fn ($month) => [
+            'month' => $month['month'],
+            'sales' => round($month['sales'], 2),
+        ], $months);
     }
 }

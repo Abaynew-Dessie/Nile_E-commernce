@@ -31,8 +31,8 @@ class ShopController extends Controller
             'location'     => $shop->location,
             'description'  => $shop->description ?? $shop->shop_description,
             'license'      => $shop->license,
-            'logo_url'     => $shop->logo_path ? asset('storage/' . $shop->logo_path) : null,
-            'banner_url'   => $shop->banner_path ? asset('storage/' . $shop->banner_path) : null,
+            'logo_url'     => $shop->logo_path ? asset('uploads/' . $shop->logo_path) : null,
+            'banner_url'   => $shop->banner_path ? asset('uploads/' . $shop->banner_path) : null,
             'social_links' => $shop->social_links,
         ]);
     }
@@ -97,8 +97,8 @@ class ShopController extends Controller
 
         $shop->save();
 
-        $logoUrl = $shop->logo_path ? asset('storage/' . $shop->logo_path) : null;
-        $bannerUrl = $shop->banner_path ? asset('storage/' . $shop->banner_path) : null;
+        $logoUrl = $shop->logo_path ? asset('uploads/' . $shop->logo_path) : null;
+        $bannerUrl = $shop->banner_path ? asset('uploads/' . $shop->banner_path) : null;
 
         return response()->json([
             'message'    => 'Shop profile updated successfully!',

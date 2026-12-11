@@ -4,78 +4,84 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
-use App\Models\OrderItem;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
     /**
-     * Get orders containing products belonging to the logged-in seller.
+     * Orders containing items sold by the authenticated seller.
      */
     public function index(Request $request)
     {
-        $user = $request->user();
+        $sellerId = $request->user()->id;
 
-        $query = Order::whereHas('items.product.shop', function ($q) use ($user) {
-            $q->where('user_id', $user->id);
-        })->with(['user:id,full_name,email', 'items.product']);
+        $query = Order::query()
+            ->whereHas('items', fn ($q) => $q->where('seller_id', $sellerId))
+            ->with([
+                'buyer:id,full_name,email',
+                'items' => fn ($q) => $q->where('seller_id', $sellerId)->with('product:id,name'),
+            ])
+            ->latest();
 
-        // Filter by Status
-        if ($request->has('status') && !empty($request->status) && $request->status !== 'all') {
+        if ($request->filled('status') && $request->status !== 'all') {
             $query->where('status', $request->status);
         }
 
-        // Search by Order ID or Customer Name
-        if ($request->has('search') && !empty($request->search)) {
+        if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
-                $q->where('id', 'like', "%{$search}%")
-                  ->orWhereHas('user', function ($uq) use ($search) {
-                      $uq->where('full_name', 'like', "%{$search}%");
-                  });
+                $q->where('order_number', 'like', "%{$search}%")
+                    ->orWhere('id', 'like', "%{$search}%")
+                    ->orWhereHas('buyer', fn ($buyer) => $buyer->where('full_name', 'like', "%{$search}%"));
             });
         }
 
-        $orders = $query->latest()->paginate(10);
-
-        return response()->json($orders);
+        return response()->json($query->paginate(10)->withQueryString());
     }
 
     /**
-     * Get specific order details.
+     * Single order for the authenticated seller.
      */
-    public function show(Request $request, $id)
+    public function show(Request $request, int $id)
     {
-        $user = $request->user();
+        $sellerId = $request->user()->id;
 
-        $order = Order::whereHas('items.product.shop', function ($q) use ($user) {
-            $q->where('user_id', $user->id);
-        })->with(['user', 'items.product.images'])->findOrFail($id);
+        $order = Order::query()
+            ->whereHas('items', fn ($q) => $q->where('seller_id', $sellerId))
+            ->with([
+                'buyer:id,full_name,email',
+                'items' => fn ($q) => $q->where('seller_id', $sellerId)->with('product.images'),
+            ])
+            ->findOrFail($id);
 
         return response()->json($order);
     }
 
     /**
-     * Update order status (Pending, Processing, Shipped, Delivered, Cancelled).
+     * Update order status for an order containing the seller's items.
      */
-    public function updateStatus(Request $request, $id)
+    public function updateStatus(Request $request, int $id)
     {
-        $request->validate([
+        $validated = $request->validate([
             'status' => 'required|in:pending,processing,shipped,delivered,cancelled',
         ]);
 
-        $user = $request->user();
+        $sellerId = $request->user()->id;
 
-        $order = Order::whereHas('items.product.shop', function ($q) use ($user) {
-            $q->where('user_id', $user->id);
-        })->findOrFail($id);
+        $order = Order::query()
+            ->whereHas('items', fn ($q) => $q->where('seller_id', $sellerId))
+            ->findOrFail($id);
 
-        $order->status = $request->status;
-        $order->save();
+        $order->update([
+            'status' => $validated['status'],
+            'payment_status' => $validated['status'] === 'delivered' && $order->payment_method === 'cash'
+                ? 'paid'
+                : $order->payment_status,
+        ]);
 
         return response()->json([
             'message' => 'Order status updated successfully.',
-            'order'   => $order,
+            'order' => $order,
         ]);
     }
 }

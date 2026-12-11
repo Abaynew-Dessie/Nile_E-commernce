@@ -291,3 +291,38 @@
 .text-right {
   text-align: right;
 }
+.ord-error {
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background: #FEE2E2;
+  color: #991B1B;
+  font-size: 0.85rem;
+}
+
+.ord-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  color: #78716C;
+  font-size: 0.85rem;
+}
+
+.ord-pagination button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #E7E5E4;
+  background: #fff;
+  color: #1C1917;
+  font-weight: 600;
+}
+
+.ord-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

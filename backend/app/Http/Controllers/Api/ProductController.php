@@ -98,6 +98,11 @@ class ProductController extends Controller
     public function destroy(Request $request, $id)
     {
         $shop = $request->user()->shop;
+
+        if (! $shop) {
+            return response()->json(['message' => 'Shop not found.'], 404);
+        }
+
         $product = Product::where('shop_id', $shop->id)->findOrFail($id);
 
         foreach ($product->images as $image) {
@@ -110,29 +115,10 @@ class ProductController extends Controller
     }
 
     /**
-     * Get All Available Categories
-     *//**
-     * Get All Available Categories (Auto-creates default categories if empty)
+     * Get all available categories for the seller product form.
      */
     public function categories()
     {
-        $categories = Category::all();
-
-        // If no categories exist in database, automatically seed them on the fly!
-        if ($categories->isEmpty()) {
-            $defaultCategories = [
-                ['name' => "Men's Collection", 'slug' => 'mens-collection'],
-                ['name' => "Female's Collection", 'slug' => 'females-collection'],
-                ['name' => "Kid's Collection", 'slug' => 'kids-collection'],
-            ];
-
-            foreach ($defaultCategories as $cat) {
-                Category::create($cat);
-            }
-
-            $categories = Category::all();
-        }
-
-        return response()->json($categories);
+        return response()->json(Category::orderBy('name')->get());
     }
 }

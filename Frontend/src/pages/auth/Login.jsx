@@ -29,15 +29,13 @@ export const Login = () => {
     try {
       const data = await authService.login(credentials);
       saveSession(data.user, data.token);
-
-      // Route users dynamically according to backend response role
-      if (data.user.role === 'seller') {
-        navigate('/seller/dashboard');
-      } else {
-        navigate('/buyer/account');
-      }
+      navigate(data.user.role === 'seller' ? '/seller/dashboard' : '/');
     } catch (err) {
-      setApiError(err.response?.data?.message || 'Invalid email or password.');
+      setApiError(
+        err.response?.data?.errors?.email?.[0] ||
+        err.response?.data?.message ||
+        'Invalid email or password.'
+      );
     } finally {
       setLoading(false);
     }
@@ -67,16 +65,6 @@ export const Login = () => {
           {...register('password')}
         />
 
-        <div className="auth-meta-row">
-          <label className="auth-checkbox-label">
-            <input type="checkbox" {...register('rememberMe')} />
-            <span>Remember me</span>
-          </label>
-          <Link to="/forgot-password" className="auth-link">
-            Forgot Password?
-          </Link>
-        </div>
-
         <Button type="submit" loading={loading}>
           Login
         </Button>
@@ -84,13 +72,9 @@ export const Login = () => {
         <div className="auth-footer-prompt">
           <p>Don't have an account? Register As</p>
           <div className="auth-role-links">
-            <Link to="/register?role=buyer" className="auth-role-link">
-              A Buyer
-            </Link>
+            <Link to="/register?role=buyer" className="auth-role-link">A Buyer</Link>
             <span>Or</span>
-            <Link to="/register?role=seller" className="auth-role-link">
-              A Seller
-            </Link>
+            <Link to="/register?role=seller" className="auth-role-link">A Seller</Link>
           </div>
         </div>
       </form>

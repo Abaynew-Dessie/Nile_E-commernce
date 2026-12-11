@@ -1,81 +1,79 @@
-import React, { useState, useEffect } from 'react';
-import { Send, User, MessageSquare, Search } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { MessageSquare, Search, Send, User } from 'lucide-react';
 import { messageService } from '../../services/messageService';
-import './Messages.css';
+import { useAuth } from '../../hooks/useAuth';
+import './Message.css';
 
 export const Messages = () => {
+  const { user } = useAuth();
   const [conversations, setConversations] = useState([]);
   const [activeChat, setActiveChat] = useState(null);
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState('');
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [sending, setSending] = useState(false);
 
   useEffect(() => {
-    fetchConversations();
-  }, []);
+    let active = true;
 
-  const fetchConversations = async () => {
-    try {
+    const loadConversations = async () => {
       setLoading(true);
-      const data = await messageService.getConversations();
-      setConversations(data || []);
-      if (data && data.length > 0) {
-        selectConversation(data[0]);
-      }
-    } catch (err) {
-      console.warn('Using mock conversations fallback:', err);
-      const mockChats = [
-        {
-          id: 1,
-          buyer: { full_name: 'Abebe Bikila' },
-          last_message_at: '10m ago',
-          messages: [{ body: 'Is custom sizing available for the Habesha Kemis?' }]
-        },
-        {
-          id: 2,
-          buyer: { full_name: 'Tigist Kebede' },
-          last_message_at: '1h ago',
-          messages: [{ body: 'Thank you! The coffee set arrived intact.' }]
+      setError('');
+      try {
+        const data = await messageService.getConversations();
+        if (!active) return;
+        setConversations(data || []);
+        if (data?.length) {
+          selectConversation(data[0]);
         }
-      ];
-      setConversations(mockChats);
-      selectConversation(mockChats[0]);
-    } finally {
-      setLoading(false);
-    }
-  };
+      } catch {
+        if (active) setError('Conversations could not be loaded.');
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    loadConversations();
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const selectConversation = async (chat) => {
     setActiveChat(chat);
+    setError('');
     try {
       const data = await messageService.getMessages(chat.id);
       setMessages(data.messages || []);
-    } catch (err) {
-      setMessages([
-        { id: 101, sender_id: 99, body: chat.messages?.[0]?.body || 'Hello!', created_at: '10:30 AM' }
-      ]);
+    } catch {
+      setMessages([]);
+      setError('This conversation could not be opened.');
     }
   };
 
-  const handleSend = async (e) => {
-    e.preventDefault();
+  const handleSend = async (event) => {
+    event.preventDefault();
     if (!newMessage.trim() || !activeChat) return;
 
-    const messageText = newMessage;
+    const body = newMessage.trim();
     setNewMessage('');
+    setSending(true);
+    setError('');
 
     try {
-      const sent = await messageService.sendMessage(activeChat.id, messageText);
+      const sent = await messageService.sendMessage(activeChat.id, body);
       setMessages((prev) => [...prev, sent]);
-    } catch (err) {
-      setMessages((prev) => [
-        ...prev,
-        { id: Date.now(), sender_id: 'me', body: messageText, created_at: 'Just now' }
-      ]);
+    } catch {
+      setNewMessage(body);
+      setError('Your message was not sent. Please try again.');
+    } finally {
+      setSending(false);
     }
   };
 
-  if (loading) return <div className="msg-loading">Loading chats...</div>;
+  if (loading) return <div className="msg-loading">Loading conversations…</div>;
 
   return (
     <div className="msg-container">
@@ -86,22 +84,26 @@ export const Messages = () => {
         </div>
 
         <div className="msg-list">
-          {conversations.map((chat) => (
-            <div
-              key={chat.id}
-              className={`msg-item ${activeChat?.id === chat.id ? 'active' : ''}`}
-              onClick={() => selectConversation(chat)}
-            >
-              <div className="msg-avatar"><User size={20} /></div>
-              <div className="msg-info">
-                <div className="msg-name-row">
-                  <h4>{chat.buyer?.full_name || 'Buyer'}</h4>
-                  <span>{chat.last_message_at}</span>
+          {conversations.length === 0 ? (
+            <p className="msg-empty-note">No buyer conversations yet.</p>
+          ) : (
+            conversations.map((chat) => (
+              <div
+                key={chat.id}
+                className={`msg-item ${activeChat?.id === chat.id ? 'active' : ''}`}
+                onClick={() => selectConversation(chat)}
+              >
+                <div className="msg-avatar"><User size={20} /></div>
+                <div className="msg-info">
+                  <div className="msg-name-row">
+                    <h4>{chat.buyer?.full_name || 'Buyer'}</h4>
+                    <span>{chat.last_message_at ? new Date(chat.last_message_at).toLocaleDateString() : ''}</span>
+                  </div>
+                  <p>{chat.messages?.[0]?.body || 'Start chatting...'}</p>
                 </div>
-                <p>{chat.messages?.[0]?.body || 'Start chatting...'}</p>
               </div>
-            </div>
-          ))}
+            ))
+          )}
         </div>
       </div>
 
@@ -113,13 +115,15 @@ export const Messages = () => {
               <h3>{activeChat.buyer?.full_name || 'Buyer'}</h3>
             </div>
 
+            {error && <div className="msg-error">{error}</div>}
+
             <div className="msg-messages">
-              {messages.map((m) => (
+              {messages.map((message) => (
                 <div
-                  key={m.id}
-                  className={`msg-bubble ${m.sender_id === 'me' ? 'sent' : 'received'}`}
+                  key={message.id}
+                  className={`msg-bubble ${message.sender_id === user?.id ? 'sent' : 'received'}`}
                 >
-                  <p>{m.body}</p>
+                  <p>{message.body}</p>
                 </div>
               ))}
             </div>
@@ -129,9 +133,9 @@ export const Messages = () => {
                 type="text"
                 placeholder="Type a message..."
                 value={newMessage}
-                onChange={(e) => setNewMessage(e.target.value)}
+                onChange={(event) => setNewMessage(event.target.value)}
               />
-              <button type="submit"><Send size={16} /></button>
+              <button type="submit" disabled={sending}><Send size={16} /></button>
             </form>
           </>
         ) : (

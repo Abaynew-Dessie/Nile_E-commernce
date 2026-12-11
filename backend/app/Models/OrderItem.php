@@ -18,6 +18,11 @@ class OrderItem extends Model
         'subtotal',
     ];
 
+    protected $casts = [
+        'unit_price' => 'decimal:2',
+        'subtotal' => 'decimal:2',
+    ];
+
     public function order()
     {
         return $this->belongsTo(Order::class);
@@ -26,5 +31,10 @@ class OrderItem extends Model
     public function product()
     {
         return $this->belongsTo(Product::class);
+    }
+
+    public function seller()
+    {
+        return $this->belongsTo(User::class, 'seller_id');
     }
 }

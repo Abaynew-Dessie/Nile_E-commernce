@@ -1,82 +1,51 @@
-import React, { useState, useEffect } from 'react';
-import { Bell, ShoppingBag, Star, Info, Check, CheckCheck, RefreshCw } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Bell, Check, CheckCheck, Info, ShoppingBag, Star } from 'lucide-react';
 import { notificationService } from '../../services/notificationService';
 import './Notifications.css';
 
 export const Notifications = () => {
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [filter, setFilter] = useState('all');
 
-  useEffect(() => {
-    fetchNotifications();
-  }, []);
-
   const fetchNotifications = async () => {
+    setLoading(true);
+    setError('');
     try {
-      setLoading(true);
       const data = await notificationService.getNotifications();
       setNotifications(data || []);
-    } catch (err) {
-      console.warn('Failed to fetch notifications, using fallback data:', err);
-      // Temporary mock data while backend endpoint is being connected
-      setNotifications([
-        {
-          id: 1,
-          type: 'order',
-          title: 'New Order Received!',
-          message: 'Buyer Abebe Bikila ordered 2x Habesha Kemis (Gold Border).',
-          read: false,
-          created_at: '10 mins ago'
-        },
-        {
-          id: 2,
-          type: 'review',
-          title: 'New 5-Star Review',
-          message: 'Tigist K. left a 5-star rating on "Handwoven Jebena Set".',
-          read: false,
-          created_at: '2 hours ago'
-        },
-        {
-          id: 3,
-          type: 'system',
-          title: 'Profile Updated',
-          message: 'Your shop address and logo were updated successfully.',
-          read: true,
-          created_at: '1 day ago'
-        }
-      ]);
+    } catch {
+      setNotifications([]);
+      setError('Notifications could not be loaded. Please refresh.');
     } finally {
       setLoading(false);
     }
   };
 
+  useEffect(() => {
+    fetchNotifications();
+  }, []);
+
   const handleMarkAsRead = async (id) => {
     try {
       await notificationService.markAsRead(id);
-      setNotifications((prev) =>
-        prev.map((n) => (n.id === id ? { ...n, read: true } : n))
-      );
-    } catch (err) {
-      setNotifications((prev) =>
-        prev.map((n) => (n.id === id ? { ...n, read: true } : n))
-      );
+      setNotifications((prev) => prev.map((item) => (item.id === id ? { ...item, read: true } : item)));
+    } catch {
+      setError('The notification could not be marked as read.');
     }
   };
 
   const handleMarkAllAsRead = async () => {
     try {
       await notificationService.markAllAsRead();
-      setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-    } catch (err) {
-      setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+      setNotifications((prev) => prev.map((item) => ({ ...item, read: true })));
+    } catch {
+      setError('Notifications could not be updated.');
     }
   };
 
-  const filteredNotifications = notifications.filter((item) => {
-    if (filter === 'unread') return !item.read;
-    return true;
-  });
+  const filteredNotifications = notifications.filter((item) => (filter === 'unread' ? !item.read : true));
 
   const getIcon = (type) => {
     switch (type) {
@@ -89,9 +58,7 @@ export const Notifications = () => {
     }
   };
 
-  if (loading) {
-    return <div className="nt-loading">Loading notifications...</div>;
-  }
+  if (loading) return <div className="nt-loading">Loading notifications…</div>;
 
   return (
     <div className="nt-container">
@@ -100,24 +67,28 @@ export const Notifications = () => {
           <h1 className="nt-title">Notifications</h1>
           <p className="nt-subtitle">Stay updated on your store activity, orders, and reviews.</p>
         </div>
-        <button onClick={handleMarkAllAsRead} className="nt-read-all-btn">
+        <button type="button" onClick={handleMarkAllAsRead} className="nt-read-all-btn">
           <CheckCheck size={16} />
           <span>Mark All as Read</span>
         </button>
       </div>
 
+      {error && <div className="nt-error">{error}</div>}
+
       <div className="nt-filter-tabs">
         <button
+          type="button"
           className={`nt-tab ${filter === 'all' ? 'active' : ''}`}
           onClick={() => setFilter('all')}
         >
           All ({notifications.length})
         </button>
         <button
+          type="button"
           className={`nt-tab ${filter === 'unread' ? 'active' : ''}`}
           onClick={() => setFilter('unread')}
         >
-          Unread ({notifications.filter((n) => !n.read).length})
+          Unread ({notifications.filter((item) => !item.read).length})
         </button>
       </div>
 
@@ -129,10 +100,7 @@ export const Notifications = () => {
           </div>
         ) : (
           filteredNotifications.map((item) => (
-            <div
-              key={item.id}
-              className={`nt-card ${!item.read ? 'unread' : ''}`}
-            >
+            <div key={item.id} className={`nt-card ${!item.read ? 'unread' : ''}`}>
               <div className="nt-icon-wrapper">{getIcon(item.type)}</div>
 
               <div className="nt-content">
@@ -145,6 +113,7 @@ export const Notifications = () => {
 
               {!item.read && (
                 <button
+                  type="button"
                   onClick={() => handleMarkAsRead(item.id)}
                   className="nt-read-btn"
                   title="Mark as read"

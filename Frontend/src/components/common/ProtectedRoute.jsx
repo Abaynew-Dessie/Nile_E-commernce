@@ -6,15 +6,13 @@ export const ProtectedRoute = ({ allowedRoles }) => {
   const { user, loading } = useAuth();
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <div className="store-loading">Checking your session…</div>;
   }
 
-  // If not logged in, send to login
   if (!user) {
     return <Navigate to="/login" replace />;
   }
 
-  // If role is not allowed, send to home
   if (allowedRoles && !allowedRoles.includes(user.role)) {
     return <Navigate to="/" replace />;
   }

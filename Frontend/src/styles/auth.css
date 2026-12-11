@@ -232,3 +232,48 @@
     padding: 1.75rem 1.25rem;
   }
 }
+/* Professional polish */
+.auth-card {
+  border: 1px solid rgba(216, 203, 181, 0.6);
+}
+
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 2.5rem;
+  right: 2.5rem;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, transparent, var(--color-secondary), transparent);
+}
+
+.input-field::placeholder {
+  color: #A89C8F;
+  opacity: 1;
+}
+
+.input-field:focus-visible {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px rgba(197, 154, 63, 0.18);
+}
+
+.btn {
+  letter-spacing: 0.02em;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.auth-link:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

@@ -19,20 +19,20 @@ class AuthController extends Controller
         $validated = $request->validate([
             'fullName'        => 'required|string|max:255',
             'email'           => 'required|string|email|max:255|unique:users,email',
-            'password'        => 'required|string|min:8',
+            'password'        => 'required|string|min:8|confirmed',
             'gender'          => 'required|in:Male,Female',
             'phone'           => 'required|string|max:20',
             'location'        => 'required|string|max:255',
             'shopName'        => 'required|string|max:255',
             'shopNumber'      => 'required|string|max:100',
-            'shopDescription' => 'required|string|min:10',
+            'shopDescription' => 'nullable|string|max:500',
             'license'         => 'nullable|file|mimes:pdf,jpg,png,jpeg|max:5120',
         ]);
 
         return DB::transaction(function () use ($request, $validated) {
             $licensePath = null;
             if ($request->hasFile('license')) {
-                $licensePath = $request->file('license')->store('licenses', 'public');
+                $licensePath = $request->file('license')->store('licenses', 'local');
             }
 
             // User Creation (Password automatically hashed via Model cast)
@@ -52,8 +52,8 @@ class AuthController extends Controller
                 'shop_number'      => $validated['shopNumber'],
                 'phone'            => $validated['phone'],
                 'location'         => $validated['location'],
-                'shop_description' => $validated['shopDescription'],
-                'description'      => $validated['shopDescription'],
+                'shop_description' => $validated['shopDescription'] ?? 'Handwoven cultural cloth from Bahir Dar.',
+                'description'      => $validated['shopDescription'] ?? 'Handwoven cultural cloth from Bahir Dar.',
                 'license'          => $licensePath ?? 'N/A',
             ]);
 
@@ -84,7 +84,7 @@ class AuthController extends Controller
         $validated = $request->validate([
             'fullName' => 'required|string|max:255',
             'email'    => 'required|string|email|max:255|unique:users,email',
-            'password' => 'required|string|min:8',
+            'password' => 'required|string|min:8|confirmed',
             'gender'   => 'required|in:Male,Female',
         ]);
 
